@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collaborative Drawing Canvas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Collaborative Drawing Canvas</h1>
+            <div class="room-info">
+                <span id="roomName">Room: <strong>default</strong></span>
+                <span id="userCount">Users: <strong>0</strong></span>
+            </div>
+        </header>
+
+        <div class="toolbar">
+            <div class="tool-group">
+                <label>Tool:</label>
+                <button id="brushBtn" class="tool-btn active" data-tool="brush">Brush</button>
+                <button id="eraserBtn" class="tool-btn" data-tool="eraser">Eraser</button>
+            </div>
+
+            <div class="tool-group">
+                <label>Color:</label>
+                <input type="color" id="colorPicker" value="#000000">
+                <div class="color-presets">
+                    <button class="color-preset" data-color="#000000" style="background: #000000"></button>
+                    <button class="color-preset" data-color="#FF0000" style="background: #FF0000"></button>
+                    <button class="color-preset" data-color="#00FF00" style="background: #00FF00"></button>
+                    <button class="color-preset" data-color="#0000FF" style="background: #0000FF"></button>
+                    <button class="color-preset" data-color="#FFFF00" style="background: #FFFF00"></button>
+                    <button class="color-preset" data-color="#FF00FF" style="background: #FF00FF"></button>
+                </div>
+            </div>
+
+            <div class="tool-group">
+                <label>Size: <span id="sizeValue">5</span>px</label>
+                <input type="range" id="sizePicker" min="1" max="50" value="5">
+            </div>
+
+            <div class="tool-group">
+                <button id="undoBtn" class="action-btn">Undo</button>
+                <button id="redoBtn" class="action-btn">Redo</button>
+            </div>
+
+            <div class="tool-group">
+                <button id="clearBtn" class="action-btn danger">Clear Canvas</button>
+            </div>
+        </div>
+
+        <div class="canvas-wrapper">
+            <canvas id="drawingCanvas"></canvas>
+            <div id="cursors"></div>
+        </div>
+
+        <aside class="sidebar">
+            <h3>Online Users</h3>
+            <ul id="userList"></ul>
+        </aside>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
